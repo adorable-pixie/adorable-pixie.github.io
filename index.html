@@ -1,15 +1,274 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
-    <title>浪漫樱花飞舞</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f2e7">
+<title>婚礼邀请函 · 新郎 &amp; 新娘 | 2027.03.27</title>
+<meta name="description" content="诚邀您见证我们的婚礼 · 2027 年 3 月 27 日（农历二月二十）">
+<meta property="og:title" content="婚礼邀请函 · 2027.03.27">
+<meta property="og:description" content="诚挚邀请您，见证我们人生中最重要的时刻。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./image/迎宾照.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23f8f2e7'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23b3945f'%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./image/横向合照.jpeg">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <canvas></canvas>
-</body>
+<body class="is-locked">
 
-<script src="./script.js"></script>
+<audio id="bgm" src="./music/perfect.mp3" loop preload="auto"></audio>
+
+<button class="music-btn" id="musicBtn" type="button" aria-label="播放音乐" aria-pressed="false">
+  <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9.5 17.2V5.6l9-1.8v11.4"/>
+    <circle cx="6.9" cy="17.6" r="2.6"/>
+    <circle cx="15.9" cy="15.6" r="2.6"/>
+  </svg>
+  <svg class="music-slash" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 4.5l14 15"/>
+  </svg>
+</button>
+
+<!-- ============ 封面 · 未打开的邀请函 ============ -->
+<div class="cover" id="cover">
+  <span class="cover-frame" aria-hidden="true"></span>
+  <span class="cover-halo" aria-hidden="true"></span>
+  <div class="cover-bloom" aria-hidden="true"></div>
+
+  <div class="cover-inner">
+    <p class="cover-eyebrow">WEDDING&nbsp;&nbsp;INVITATION</p>
+    <p class="cover-cn-title">婚 礼 邀 请 函</p>
+
+    <div class="ornament ornament--cover" aria-hidden="true">
+      <i></i><b></b><i></i>
+    </div>
+
+    <h1 class="cover-names">新郎<span class="amp">&amp;</span>新娘</h1>
+
+    <p class="cover-date">2027&nbsp;.&nbsp;03&nbsp;.&nbsp;27</p>
+    <p class="cover-lunar">农历二月二十 · 星期六</p>
+
+    <button class="open-btn" id="openBtn" type="button" aria-label="打开邀请函">
+      <span class="open-btn-text">开</span>
+    </button>
+
+    <p class="cover-hint">轻触开启&nbsp;&nbsp;·&nbsp;&nbsp;TAP TO OPEN</p>
+  </div>
+</div>
+
+<!-- ============ 欢迎光临 ============ -->
+<div class="welcome" id="welcome" aria-hidden="true">
+  <div class="welcome-glow" aria-hidden="true"></div>
+  <div class="welcome-ring" aria-hidden="true"></div>
+  <div class="petals petals--welcome" id="welcomePetals" aria-hidden="true"></div>
+
+  <div class="welcome-content">
+    <p class="welcome-small">TOGETHER&nbsp;&nbsp;WITH&nbsp;&nbsp;OUR&nbsp;&nbsp;FAMILIES</p>
+
+    <h2 class="welcome-word" aria-label="Welcome">
+      <span style="--i:0">W</span><span style="--i:1">E</span><span style="--i:2">L</span><span style="--i:3">C</span><span style="--i:4">O</span><span style="--i:5">M</span><span style="--i:6">E</span>
+    </h2>
+
+    <div class="welcome-line" aria-hidden="true"></div>
+    <p class="welcome-cn">欢 迎 光 临</p>
+    <p class="welcome-meta">新郎 &amp; 新娘 &nbsp;·&nbsp; 2027.03.27</p>
+  </div>
+</div>
+
+<!-- ============ 邀请函正文 ============ -->
+<main class="invitation" id="invitation">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" style="--i:0">THE&nbsp;&nbsp;WEDDING&nbsp;&nbsp;OF</p>
+
+        <h1 class="hero-names reveal" style="--i:1">
+          <span>新郎</span><em>&amp;</em><span>新娘</span>
+        </h1>
+
+        <div class="ornament reveal" style="--i:2" aria-hidden="true">
+          <i></i><b></b><i></i>
+        </div>
+
+        <p class="hero-date reveal" style="--i:3">2027<span class="dot">.</span>03<span class="dot">.</span>27</p>
+        <p class="hero-week reveal" style="--i:4">星期六 &nbsp;·&nbsp; 农历二月二十</p>
+
+        <p class="hero-invite reveal" style="--i:5">
+          诚挚邀请您<br>见证我们人生中最重要的时刻
+        </p>
+
+        <a class="scroll-cue reveal" style="--i:6" href="#invite" aria-label="向下浏览">
+          <span></span>
+        </a>
+      </div>
+
+      <figure class="hero-figure reveal" style="--i:2">
+        <img src="./image/迎宾照.jpeg" alt="新郎与新娘的迎宾合影" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 婚礼邀请 -->
+  <section class="section invite" id="invite">
+    <div class="section-inner narrow">
+      <p class="eyebrow reveal">INVITATION</p>
+      <h2 class="section-title reveal">婚礼邀请</h2>
+      <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+
+      <p class="prose reveal">
+        人生海海，幸而相逢。<br>
+        我们将于此日，在亲友的祝福中，<br>
+        许下相伴一生的约定。
+      </p>
+
+      <p class="prose reveal">
+        谨定于 <strong>2027 年 3 月 27 日</strong><br>
+        （农历二月二十 · 星期六）<br>
+        举行婚礼，敬备喜筵。
+      </p>
+
+      <p class="prose reveal">
+        诚挚邀请您及家人拨冗出席，<br>
+        与我们共度这温柔而珍贵的时刻。
+      </p>
+
+      <p class="sign reveal">新郎 &nbsp;·&nbsp; 新娘 &nbsp;&nbsp;敬邀</p>
+    </div>
+  </section>
+
+  <!-- 日期与倒计时 -->
+  <section class="section when">
+    <div class="when-arch" aria-hidden="true"></div>
+    <div class="section-inner">
+      <p class="eyebrow reveal">THE&nbsp;&nbsp;BIG&nbsp;&nbsp;DAY</p>
+
+      <div class="date-lockup reveal">
+        <p class="date-side">星期六</p>
+        <div class="date-main">
+          <p class="date-month">MARCH&nbsp;&nbsp;·&nbsp;&nbsp;三月</p>
+          <p class="date-day">27</p>
+          <p class="date-year">2027</p>
+        </div>
+        <p class="date-side">农历二月二十</p>
+      </div>
+
+      <div class="countdown reveal" id="countdown">
+        <p class="countdown-label">距离婚礼还有</p>
+        <div class="countdown-grid">
+          <div class="cd-cell"><b data-cd="days">—</b><span>天</span></div>
+          <div class="cd-cell"><b data-cd="hours">—</b><span>时</span></div>
+          <div class="cd-cell"><b data-cd="minutes">—</b><span>分</span></div>
+          <div class="cd-cell"><b data-cd="seconds">—</b><span>秒</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新人 -->
+  <section class="section couple">
+    <div class="section-inner">
+      <p class="eyebrow reveal">THE&nbsp;&nbsp;COUPLE</p>
+      <h2 class="section-title reveal">我 们</h2>
+
+      <div class="couple-grid">
+        <figure class="couple-card reveal">
+          <div class="arch">
+            <img src="./image/新郎.jpeg" alt="新郎" loading="lazy">
+          </div>
+          <figcaption>
+            <span>GROOM</span>
+            <strong>新郎</strong>
+            <i>愿以余生，与你同行</i>
+          </figcaption>
+        </figure>
+
+        <div class="couple-amp reveal" aria-hidden="true">&amp;</div>
+
+        <figure class="couple-card reveal" style="--i:1">
+          <div class="arch">
+            <img src="./image/新娘.jpeg" alt="新娘" loading="lazy">
+          </div>
+          <figcaption>
+            <span>BRIDE</span>
+            <strong>新娘</strong>
+            <i>朝朝暮暮，岁岁相依</i>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 迎宾照 -->
+  <section class="section band">
+    <figure class="band-figure reveal">
+      <div class="band-photo">
+        <img src="./image/横向合照.jpeg" alt="迎宾合影" loading="lazy">
+      </div>
+      <figcaption>
+        <span class="band-word">WELCOME</span>
+        <i aria-hidden="true"></i>
+        <span class="band-cn">恭候光临</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- 仪式信息 -->
+  <section class="section venue">
+    <div class="section-inner narrow">
+      <p class="eyebrow reveal">WHEN&nbsp;&nbsp;&amp;&nbsp;&nbsp;WHERE</p>
+      <h2 class="section-title reveal">婚礼仪式</h2>
+      <div class="ornament reveal" aria-hidden="true"><i></i><b></b><i></i></div>
+
+      <div class="venue-grid reveal">
+        <div class="venue-col">
+          <h3>时间</h3>
+          <p>2027 年 3 月 27 日<br>（农历二月二十 · 星期六）</p>
+          <p class="muted">17:30 恭候 &nbsp;·&nbsp; 18:18 入席</p>
+        </div>
+
+        <div class="venue-divider" aria-hidden="true"></div>
+
+        <div class="venue-col">
+          <h3>地点</h3>
+          <p>XX 酒店<br>三楼 · 宴会厅</p>
+          <p class="muted">具体地址请留意后续通知</p>
+        </div>
+      </div>
+
+      <p class="venue-note reveal">您的到来，是我们最好的礼物</p>
+    </div>
+  </section>
+
+  <!-- 尾声 -->
+  <footer class="closing">
+    <div class="closing-inner">
+      <p class="eyebrow reveal">WITH&nbsp;&nbsp;LOVE</p>
+      <h2 class="closing-title reveal">期待与您<br>共享这份喜悦</h2>
+      <p class="closing-names reveal">新郎 <em>&amp;</em> 新娘</p>
+      <p class="closing-date reveal">2027.03.27 &nbsp;·&nbsp; 农历二月二十</p>
+
+      <div class="closing-mark reveal" aria-hidden="true">囍</div>
+
+      <p class="closing-foot">MADE WITH LOVE &nbsp;·&nbsp; 2027</p>
+    </div>
+  </footer>
+
+</main>
+
+<div class="petals petals--main" id="mainPetals" aria-hidden="true"></div>
+
+<noscript>
+  <style>
+    .cover, .welcome { display: none !important; }
+    html, body { overflow: auto !important; height: auto !important; }
+    .invitation { opacity: 1 !important; visibility: visible !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+
+<script src="script.js"></script>
+</body>
 </html>
